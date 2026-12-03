@@ -3,7 +3,8 @@ import base64, datetime as dt, hashlib, json, os, textwrap, urllib.request
 from html import escape
 
 USER = "adittyapn"
-BIO = "PHP developer. Working on tria.com right now."  # used when the GitHub bio is empty
+BIO = "Full Stack Developer & Front-end Developer. Currently working."  # used when the GitHub bio is empty
+HIDDEN = {"tria.com"}  # repos kept off the monitor
 FEATURED = ["internet-bill-management", "sistem-keuangan-kss-2023", "contact_app", "openmusic-api-v3"]
 
 MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,'Courier New',monospace"
@@ -207,7 +208,7 @@ def main():
     u = fetch()
     repos = [x for x in u["repositories"]["nodes"] if not x["isFork"]]
     stars = sum(x["stargazerCount"] for x in repos)
-    commits = sorted(((x["name"], c["messageHeadline"], c["committedDate"]) for x in repos if x["defaultBranchRef"]
+    commits = sorted(((x["name"], c["messageHeadline"], c["committedDate"]) for x in repos if x["defaultBranchRef"] and x["name"] not in HIDDEN
                       for c in x["defaultBranchRef"]["target"]["history"]["nodes"]), key=lambda c: c[2], reverse=True)[:10]
     langs = list(dict.fromkeys((x["primaryLanguage"]["name"], x["primaryLanguage"]["color"])
                                for x in repos if x["primaryLanguage"]))[:7]
